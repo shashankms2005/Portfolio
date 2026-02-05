@@ -1,0 +1,170 @@
+.achievements {
+  padding: var(--space-xl) 0;
+  background: transparent;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.achievement-card {
+  position: relative;
+  /* padding removed, moved to front/back faces */
+  /* background moved to faces */
+  border: none; /* Moved border handling to inner/faces or keep on outer if needed? 
+                  Better to keep outer transparent and style inner */
+  background: transparent;
+  perspective: 1000px; /* Enable 3D space */
+  perspective: 1000px; /* Enable 3D space */
+  min-height: 380px; /* Increased height further */
+}
+
+.achievement-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy flip */
+  transform-style: preserve-3d;
+  display: flex; /* Ensure height matches content */
+}
+
+/* Flip on hover only if it has the class */
+.achievement-card.has-flip:hover .achievement-card-inner {
+  transform: rotateY(180deg);
+}
+
+.achievement-card-front,
+.achievement-card-back {
+  width: 100%;
+  height: 100%;
+  /* Re-apply the original card styles to the faces */
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(18, 18, 26, 0.95) 100%);
+  border: 1px solid var(--color-graphite);
+  backface-visibility: hidden; /* Hide back when flipped */
+  
+  /* Flex layout from original card */
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  flex-direction: row; 
+}
+
+/* Fix for front face positioning to determine height */
+.achievement-card-front {
+  position: relative; 
+  z-index: 2;
+}
+
+.achievement-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(180deg);
+  padding: 0; /* Image takes full space */
+  overflow: hidden;
+  border-color: var(--color-gold); /* Highlight back */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievement-card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Adjust corner accents to follow the front face */
+.achievement-card-front::before, .achievement-card-front::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-gold-dim);
+  opacity: 0.5;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.achievement-card-front::before {
+  top: -1px; left: -1px; border-right: none; border-bottom: none;
+}
+.achievement-card-front::after {
+  bottom: -1px; right: -1px; border-left: none; border-top: none;
+}
+
+.achievement-card:hover .achievement-card-front {
+  border-color: var(--color-gold);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+.achievement-card:hover .achievement-card-front::before,
+.achievement-card:hover .achievement-card-front::after {
+  border-color: var(--color-gold); opacity: 1;
+}
+
+/* Remove old hover styles from main card */
+.achievement-card:hover {
+  transform: translateY(-5px); /* Keep the lift effect on the whole container */
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.achievement-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+}
+
+.achievement-content {
+  flex: 1;
+}
+
+.achievement-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem; /* Increased from 1.1rem */
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-pearl);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.achievement-org {
+  font-family: var(--font-mono);
+  font-size: 0.9rem; /* Increased from 0.7rem */
+  margin-bottom: 16px;
+  color: var(--color-gold);
+  text-shadow: 0 0 10px var(--color-gold-glow);
+  letter-spacing: 0.1em;
+}
+
+.achievement-desc {
+  font-size: 1rem; /* Increased from 0.85rem */
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-card {
+    padding: var(--space-md);
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .achievement-icon {
+    font-size: 1.5rem;
+  }
+  
+  .achievement-title {
+    font-size: 1rem;
+  }
+}
+

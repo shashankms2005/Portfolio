@@ -1,0 +1,225 @@
+.experience {
+  padding: var(--space-2xl) 0;
+  background: transparent;
+}
+
+.timeline {
+  position: relative;
+  margin-top: var(--space-xl);
+  padding-left: var(--space-lg);
+}
+
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--color-cyan), var(--color-cyan-dim), transparent);
+  box-shadow: 0 0 15px var(--color-cyan-glow);
+  transform-origin: top;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: var(--space-xl);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: calc(-1 * var(--space-lg) - 6px);
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-cyan);
+  border-radius: 50%;
+  border: 3px solid var(--color-void);
+  box-shadow: 
+    0 0 15px var(--color-cyan),
+    0 0 30px var(--color-cyan-glow);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { 
+    box-shadow: 0 0 15px var(--color-cyan), 0 0 30px var(--color-cyan-glow);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 25px var(--color-cyan), 0 0 50px var(--color-cyan-glow);
+    transform: scale(1.1);
+  }
+}
+
+.timeline-content {
+  display: block;
+  text-decoration: none;
+  position: relative;
+  background: linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(18, 18, 26, 0.95) 100%);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-graphite);
+  transition: all 0.4s var(--ease-out-expo);
+  overflow: hidden;
+}
+
+/* Corner accents */
+.timeline-content::before,
+.timeline-content::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-cyan-dim);
+  opacity: 0.5;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.timeline-content::before {
+  top: -1px;
+  right: -1px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.timeline-content::after {
+  bottom: -1px;
+  left: -1px;
+  border-right: none;
+  border-top: none;
+}
+
+.timeline-content:hover {
+  border-color: var(--color-cyan);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 240, 255, 0.1);
+}
+
+.timeline-content:hover::before,
+.timeline-content:hover::after {
+  border-color: var(--color-cyan);
+  opacity: 1;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-logo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.timeline-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.timeline-company {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-shadow: 0 0 10px var(--color-gold-glow);
+}
+
+.timeline-date {
+  display: block;
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  margin-left: calc(48px + var(--space-md)); 
+}
+
+.timeline-points {
+  margin-top: var(--space-sm);
+}
+
+.timeline-points li {
+  position: relative;
+  padding-left: var(--space-md);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.timeline-points li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--color-cyan);
+  font-weight: bold;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .experience {
+    padding: var(--space-xl) 0;
+  }
+
+  .timeline {
+    padding-left: var(--space-md);
+  }
+
+  .timeline-dot {
+    left: calc(-1 * var(--space-md) - 6px);
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-content {
+    padding: var(--space-md);
+  }
+
+  .timeline-header {
+    align-items: flex-start;
+  }
+
+  .timeline-logo {
+    width: 40px;
+    height: 40px;
+    margin-top: 4px;
+  }
+
+  .timeline-title {
+    font-size: 1.1rem;
+  }
+  
+  .timeline-company {
+    font-size: 0.95rem;
+  }
+
+  .timeline-date {
+    margin-left: 0;
+    margin-top: 4px;
+  }
+}
+
+
