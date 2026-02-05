@@ -9,7 +9,7 @@ export const resumeData = {
     location: "Bangalore, Karnataka, India",
     links: {
       github: "https://github.com/shashankms2005",
-      linkedin: "https://www.linkedin.com/in/shashank-ms-b8757b255",
+      linkedin: "https://www.linkedin.com/in/shashank-m-s-b8757b255?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
       leetcode: "https://leetcode.com/u/shashankmssp/"
     }
   },
