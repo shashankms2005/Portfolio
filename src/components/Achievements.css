@@ -31,8 +31,19 @@
   display: flex; /* Ensure height matches content */
 }
 
-/* Flip on hover only if it has the class */
-.achievement-card.has-flip:hover .achievement-card-inner {
+.achievement-card.has-flip {
+  cursor: pointer;
+}
+
+/* Desktop mouse hover flip */
+@media (hover: hover) {
+  .achievement-card.has-flip:hover .achievement-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Touch & Click tap toggle flip */
+.achievement-card.has-flip.is-flipped .achievement-card-inner {
   transform: rotateY(180deg);
 }
 
@@ -145,6 +156,65 @@
   font-size: 1rem; /* Increased from 0.85rem */
   line-height: 1.6;
   color: var(--color-muted);
+}
+
+/* Single Central Mobile Flip Hint Banner */
+.section-flip-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .section-flip-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 10px auto var(--space-sm) auto;
+    padding: 6px 16px;
+    background: rgba(10, 12, 20, 0.9);
+    border: 1px solid var(--color-cyan);
+    border-radius: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-cyan);
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .section-flip-hint.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: hintPulse 2.2s infinite ease-in-out;
+  }
+}
+
+.hint-icon {
+  font-size: 0.85rem;
+  display: inline-block;
+  animation: hintSpin 3s infinite linear;
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.55);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes hintSpin {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* Mobile Responsive */

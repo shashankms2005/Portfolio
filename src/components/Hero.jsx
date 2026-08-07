@@ -240,15 +240,20 @@ const Hero = () => {
         />
 
         <div className="hero-content">
-          <span className="hero-label">Software Development Engineer</span>
+          <span className="hero-label">
+            <span className="hero-label-text">Software Engineer <span className="hero-at-symbol">@</span></span>
+            <span className="ibm-rebus-badge">
+              <img src="/IBM_emoji.png" alt="IBM" className="ibm-rebus-logo" />
+            </span>
+          </span>
 
           <h1 className="hero-title">
             {chars}
           </h1>
 
           <p className="hero-subtitle">
-            Architecting digital experiences that blend form and function.<br />
-            Building the future, one line of code at a time.
+            Software engineer passionate about full-stack development and cloud technologies.<br />
+           Outside of work, you'll probably find me watching movies, or binge-watching web series.
           </p>
 
           <div className="hero-cta">
@@ -278,6 +283,22 @@ const Hero = () => {
             </a>
           </div>
         </div>
+
+        {/* Mobile Scroll Down Indicator */}
+        <a href="#about" className="mobile-scroll-down" aria-label="Scroll down to About section">
+          <span className="mobile-scroll-text">SCROLL DOWN</span>
+          <div className="mobile-scroll-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 5L12 19M12 19L19 12M12 19L5 12"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </a>
       </section>
     </div>
   );

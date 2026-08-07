@@ -11,6 +11,7 @@ import Experience from './components/Experience';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Cursor from './components/Cursor';
+import ScrollToTop from './components/ScrollToTop';
 
 import './App.css';
 
@@ -38,7 +39,12 @@ function App() {
 
     gsap.ticker.lagSmoothing(0);
 
+    const refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 500);
+
     return () => {
+      clearTimeout(refreshTimer);
       lenis.destroy();
       gsap.ticker.remove(lenis.raf);
     };
@@ -47,13 +53,14 @@ function App() {
   return (
     <div className="app" ref={appRef}>
       <Cursor />
+      <ScrollToTop />
       <main>
         <Hero />
         <About />
         <Skills />
-        <Projects />
         <Experience />
         <Achievements />
+        <Projects />
         <Contact />
       </main>
     </div>

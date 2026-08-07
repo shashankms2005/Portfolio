@@ -1,7 +1,7 @@
 .contact {
-  padding: var(--space-2xl) 0;
+  padding: var(--space-2xl) 0 var(--space-xl) 0;
   background: transparent;
-  min-height: 80vh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -31,6 +31,7 @@
   justify-content: center;
   gap: var(--space-md);
   flex-wrap: wrap;
+  margin-top: var(--space-md);
 }
 
 .contact-link {
@@ -39,17 +40,19 @@
   align-items: center;
   gap: 12px;
   padding: 16px 32px;
-  background: linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(18, 18, 26, 0.95) 100%);
-  border: 1px solid var(--color-graphite);
+  background: linear-gradient(135deg, rgba(10, 15, 25, 0.95) 0%, rgba(18, 25, 38, 0.95) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.35);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-pearl);
+  color: var(--color-cyan);
   transition: all 0.4s var(--ease-out-expo);
   overflow: hidden;
   clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+  text-decoration: none;
 }
 
 .contact-link::before {
@@ -69,8 +72,8 @@
   border-color: var(--color-cyan);
   transform: translateY(-4px);
   box-shadow: 
-    0 10px 30px rgba(0, 240, 255, 0.3),
-    0 0 20px rgba(0, 240, 255, 0.2);
+    0 10px 30px rgba(0, 240, 255, 0.4),
+    0 0 20px rgba(0, 240, 255, 0.3);
 }
 
 .contact-link:hover::before {
@@ -88,7 +91,7 @@
 
 /* Footer */
 .footer {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-graphite);
   text-align: center;
@@ -121,10 +124,9 @@
 
   .contact-link {
     width: 100%;
-    max-width: 280px;
+    max-width: 290px;
     justify-content: center;
     padding: 14px 24px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 }
-

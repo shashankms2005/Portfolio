@@ -17,7 +17,7 @@ export const resumeData = {
     {
       degree: "B.E - CSE",
       institute: "Bangalore Institute of Technology",
-      score: "8.62 CGPA",
+      score: "8.5 CGPA",
       year: "2022 - 2026"
     },
     {
@@ -35,33 +35,53 @@ export const resumeData = {
   ],
   experience: [
     {
-      title: "SDE Cloud Intern",
-      company: "IBM",
-      website: "https://www.ibm.com/",
+      company: "IBM Cloud",
+      website: "https://www.ibm.com/cloud",
       logo: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
-      duration: "Feb 6, 2026 - Present",
-      description: [
-        "Incoming SDE Cloud Intern joining the team to work on cloud infrastructure and scalable solutions."
+      duration: "Feb 2025 - Present",
+      roles: [
+        {
+          title: "Software Engineer",
+          duration: "Aug 2025 - Present",
+          points: [
+            "Software Engineer in the Platform Automation Acceleration Team, building automated cloud infrastructure solutions and enterprise Terraform modules."
+          ]
+        },
+        {
+          title: "Software Engineer Intern",
+          duration: "Feb 2025 - Aug 2025",
+          points: [
+            "Contributed to IBM Cloud's PaperCut Accessibility Initiative by fixing accessibility issues across IBM Cloud Services - App Configuration, Continuous Delivery, Schematics, Satellite, and Global Catalog.",
+            "Collaborated with the Event Notifications service team to resolve CLI-related issues, improving developer experience and platform usability.",
+            "Worked with the Platform Automation Acceleration team on Terraform-based automation solutions and IBM Cloud Terraform Modules.",
+            "Gained hands-on experience in Cloud Computing, Infrastructure as Code (IaC), Automation, Accessibility Engineering, and DevOps practices."
+          ]
+        }
       ]
     },
     {
-      title: "Frontend Developer Intern",
       company: "The Assigner (Remote)",
       website: "https://www.theassigner.com/",
-      logo: "https://public-theassigner-mainpage-assets-1029-872024.s3.ap-south-1.amazonaws.com/TheAssignerLogo.svg",
+      logo: "/assigner_logo.png",
       duration: "Nov 2024 - Feb 2025",
-      description: [
-        "Built and delivered responsive Single Page Applications and UI components using React.js, Tailwind CSS, HTML, and JavaScript, following designs in Figma to ensure pixel-perfect, production-ready implementation.",
-        "Collaborated with cross-functional teams through Git and GitHub, contributing to clean, maintainable code and timely delivery of project milestones."
+      roles: [
+        {
+          title: "Frontend Developer Intern",
+          duration: "Nov 2024 - Feb 2025",
+          points: [
+            "Built and delivered responsive Single Page Applications and UI components using React.js, Tailwind CSS, HTML, and JavaScript, following designs in Figma to ensure pixel-perfect, production-ready implementation.",
+            "Collaborated with cross-functional teams through Git and GitHub, contributing to clean, maintainable code and timely delivery of project milestones."
+          ]
+        }
       ]
     }
   ],
   skills: {
-    languages: ["C", "C++", "JavaScript", "Python"],
+    languages: ["C", "C++", "Go", "JavaScript", "Python"],
     frontend: ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "EJS"],
     backend: ["Node.js", "Express.js", "Convex", "REST APIs", "Flask"],
     databases: ["PostgreSQL", "MongoDB"],
-    tools: ["Git", "GitHub", "Postman", "VS Code", "Jupyter Notebook"]
+    tools: ["Terraform", "Git", "GitHub", "Postman", "VS Code", "Jupyter Notebook"]
   },
   projects: [
     {

@@ -11,33 +11,45 @@ const Projects = () => {
   const cardsRef = useRef([]);
 
   useEffect(() => {
-    // Only run animations after component mounts
-    const cards = cardsRef.current;
-    
-    if (cards.length > 0) {
-      gsap.fromTo(cards, 
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.projects-header',
         { opacity: 0, y: 50 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          duration: 0.6, 
-          stagger: 0.15,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
-          }
+            start: 'top 85%',
+          },
         }
       );
-    }
 
-    return () => ScrollTrigger.getAll().forEach(st => st.kill());
+      gsap.fromTo(
+        '.project-card',
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          scrollTrigger: {
+            trigger: '.projects-grid',
+            start: 'top 85%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section className="projects" ref={sectionRef} id="projects">
       <div className="container">
         <div className="projects-header section-header">
-          <span className="section-label">03 / Projects</span>
+          <span className="section-label">05 / Featured Work</span>
           <h2 className="section-title">Featured Work</h2>
         </div>
 

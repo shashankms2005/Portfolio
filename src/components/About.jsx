@@ -72,17 +72,22 @@ const About = () => {
 
         <div className="about-content">
           <div className="about-block about-intro">
+            <div className="about-image-column">
+              <div className="about-image-wrapper">
+                <img src="/me.png" alt="Shashank M S" className="about-profile-img" />
+                <div className="about-image-glow"></div>
+              </div>
+            </div>
+
             <p className="body-lg">
-              I am a Software Development Engineer and an incoming SDE Cloud Intern at IBM, 
-              based in Bangalore, India. Passionate about building cloud-native solutions 
-              and crafting intuitive digital experiences, I blend engineering precision 
-              with design aesthetics. Currently pursuing my B.E. in Computer Science at 
-              Bangalore Institute of Technology.
+              I am a Software Engineer at IBM Cloud (Platform Automation Acceleration Team),
+              based in Bangalore, India. I am passionate about building scalable cloud-native
+              solutions and driving automation through Infrastructure as Code (IaC).
             </p>
             <p className="body-lg text-muted">
-              I thrive at the intersection of design and engineering, building
-              products that not only work flawlessly but also tell a compelling
-              story through their interface.
+              I enjoy bridging the gap between complex engineering and clean design,
+              building inclusive digital products that not only perform flawlessly but
+              feel effortless to use.
             </p>
           </div>
 

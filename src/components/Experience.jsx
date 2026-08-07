@@ -62,7 +62,7 @@ const Experience = () => {
     <section className="experience" ref={sectionRef} id="experience">
       <div className="container">
         <div className="experience-header section-header">
-          <span className="section-label">04 / Experience</span>
+          <span className="section-label">03 / Professional Journey</span>
           <h2 className="section-title">Professional Journey</h2>
         </div>
 
@@ -71,28 +71,48 @@ const Experience = () => {
           {resumeData.experience.map((exp, index) => (
             <div key={index} className="timeline-item">
               <div className="timeline-dot"></div>
-              <a 
-                href={exp.website} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="timeline-content"
-              >
+              <div className="timeline-content">
                 <div className="timeline-header">
-                  <div className="timeline-logo">
-                    <img src={exp.logo} alt={exp.company} />
-                  </div>
-                  <div>
-                    <h3 className="timeline-title">{exp.title}</h3>
-                    <span className="timeline-company text-gold">{exp.company}</span>
+                  <div className="timeline-company-brand">
+                    <a 
+                      href={exp.website} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="timeline-logo"
+                    >
+                      <img src={exp.logo} alt={exp.company} />
+                    </a>
+                    <div className="timeline-company-info">
+                      <a 
+                        href={exp.website} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="timeline-company"
+                      >
+                        {exp.company} <span className="link-arrow">↗</span>
+                      </a>
+                      <span className="timeline-overall-date">{exp.duration}</span>
+                    </div>
                   </div>
                 </div>
-                <span className="timeline-date label">{exp.duration}</span>
-                <ul className="timeline-points">
-                  {exp.description.map((point, i) => (
-                    <li key={i}>{point}</li>
+
+                <div className="company-roles-container">
+                  {exp.roles.map((role, rIdx) => (
+                    <div key={rIdx} className="role-section">
+                      {rIdx > 0 && <div className="role-divider"></div>}
+                      <div className="role-header">
+                        <h4 className="role-title">{role.title}</h4>
+                        <span className="role-date">{role.duration}</span>
+                      </div>
+                      <ul className="timeline-points">
+                        {role.points.map((point, i) => (
+                          <li key={i}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-              </a>
+                </div>
+              </div>
             </div>
           ))}
         </div>

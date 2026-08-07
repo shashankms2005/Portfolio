@@ -14,14 +14,14 @@ const Contact = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.contact-content',
-        { opacity: 0, y: 60 },
+        { opacity: 0, y: 40 },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 0.8,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
+            start: 'top 90%',
           },
         }
       );
@@ -35,8 +35,8 @@ const Contact = () => {
           duration: 0.6,
           stagger: 0.1,
           scrollTrigger: {
-            trigger: '.contact-links',
-            start: 'top 80%',
+            trigger: sectionRef.current,
+            start: 'top 85%',
           },
         }
       );
