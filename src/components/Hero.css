@@ -321,9 +321,10 @@
     position: relative;
     top: auto;
     min-height: 100vh;
-    padding-top: 80px;
+    padding-top: 36px;
+    padding-bottom: 80px;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .hero-sequence-canvas {
@@ -448,7 +449,8 @@
     padding: 14px 22px;
     font-size: 0.8rem;
   }
-  
+}
+
 /* Mobile Scroll Down Indicator - Hidden on Desktop */
 .mobile-scroll-down {
   display: none;
