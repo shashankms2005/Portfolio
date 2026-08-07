@@ -459,7 +459,7 @@
 @media (max-width: 768px) {
   .mobile-scroll-down {
     position: absolute;
-    bottom: 110px;
+    bottom: 140px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
