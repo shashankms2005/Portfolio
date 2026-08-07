@@ -65,11 +65,11 @@ const Hero = () => {
       const rect = canvas.getBoundingClientRect();
       cachedWidth = rect.width;
       cachedHeight = rect.height;
-      
+
       // Set canvas buffer size with DPI scaling for crisp rendering
       canvas.width = cachedWidth * cachedDpr;
       canvas.height = cachedHeight * cachedDpr;
-      
+
       // Enable high quality image rendering
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
@@ -85,7 +85,7 @@ const Hero = () => {
       // Clear canvas
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       // Use cached dimensions (no expensive getBoundingClientRect call)
       const displayWidth = cachedWidth;
       const displayHeight = cachedHeight;
@@ -124,7 +124,7 @@ const Hero = () => {
     // Simple scroll trigger - direct frame update
     // Use ScrollTrigger.matchMedia to only enable pinning/scrubbing on desktop
     const mm = gsap.matchMedia();
-    
+
     mm.add("(min-width: 769px)", () => {
       ScrollTrigger.create({
         trigger: container,
@@ -136,7 +136,7 @@ const Hero = () => {
             frameCount - 1,
             Math.floor(self.progress * frameCount)
           );
-          
+
           // Only redraw if frame changed
           if (frameIndex !== lastDrawnFrame) {
             drawFrame(frameIndex);
@@ -167,16 +167,16 @@ const Hero = () => {
       gsap.set('.hero-scroll-indicator', { opacity: 1 });
 
       // Animate from hidden state
-      gsap.from('.hero-label', { 
-        opacity: 0, 
-        y: 30, 
+      gsap.from('.hero-label', {
+        opacity: 0,
+        y: 30,
         duration: 0.8,
         delay: 0.3,
         ease: 'power2.out'
       });
 
-      gsap.from('.hero-title .char', { 
-        opacity: 0, 
+      gsap.from('.hero-title .char', {
+        opacity: 0,
         y: 50,
         duration: 0.6,
         stagger: 0.05,
@@ -184,24 +184,24 @@ const Hero = () => {
         ease: 'power2.out'
       });
 
-      gsap.from('.hero-subtitle', { 
-        opacity: 0, 
-        y: 30, 
+      gsap.from('.hero-subtitle', {
+        opacity: 0,
+        y: 30,
         duration: 0.8,
         delay: 1.2,
         ease: 'power2.out'
       });
 
-      gsap.from('.hero-cta', { 
-        opacity: 0, 
-        y: 20, 
+      gsap.from('.hero-cta', {
+        opacity: 0,
+        y: 20,
         duration: 0.6,
         delay: 1.5,
         ease: 'power2.out'
       });
 
-      gsap.from('.hero-scroll-indicator', { 
-        opacity: 0, 
+      gsap.from('.hero-scroll-indicator', {
+        opacity: 0,
         duration: 0.5,
         delay: 1.8,
         ease: 'power2.out'
@@ -231,12 +231,12 @@ const Hero = () => {
 
 
         {/* Mobile Background Image */}
-        <div 
-          className="hero-mobile-bg" 
-          style={{ 
+        <div
+          className="hero-mobile-bg"
+          style={{
             backgroundImage: `url(${mobileBg})`,
             backgroundColor: '#000000' /* Fallback */
-          }} 
+          }}
         />
 
         <div className="hero-content">
@@ -252,8 +252,7 @@ const Hero = () => {
           </h1>
 
           <p className="hero-subtitle">
-            Software engineer passionate about full-stack development and cloud technologies.<br />
-           Outside of work, you'll probably find me watching movies, or binge-watching web series.
+            Software Engineer at IBM with an interest in full-stack development, cloud computing, and automation. I enjoy turning ideas into reliable, production-ready applications.
           </p>
 
           <div className="hero-cta">
@@ -285,8 +284,8 @@ const Hero = () => {
         </div>
 
         {/* Mobile Scroll Down Indicator */}
-        <a href="#about" className="mobile-scroll-down" aria-label="Scroll down to About section">
-          <span className="mobile-scroll-text">SCROLL DOWN</span>
+        <a href="#about" className="mobile-scroll-down" aria-label="Explore My Journey">
+          <span className="mobile-scroll-text">Explore My Journey</span>
           <div className="mobile-scroll-arrow">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <path

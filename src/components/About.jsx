@@ -80,15 +80,13 @@ const About = () => {
             </div>
 
             <p className="body-lg">
-              I am a Software Engineer at IBM Cloud (Platform Automation Acceleration Team),
-              based in Bangalore, India. I am passionate about building scalable cloud-native
-              solutions and driving automation through Infrastructure as Code (IaC).
+              Hi, I'm Shashank. I enjoy building cloud-native solutions, automation tools, and full-stack applications that solve real-world problems.<br />
+              I'm always curious about learning new technologies and sharpening my skills, whether it's cloud computing, Infrastructure as Code (IaC), or modern web development. I love turning ideas into simple, reliable, and user-friendly software.
             </p>
             <p className="body-lg text-muted">
-              I enjoy bridging the gap between complex engineering and clean design,
-              building inclusive digital products that not only perform flawlessly but
-              feel effortless to use.
+              When I'm not coding, you'll probably find me watching movies, binge-watching web series, trying out new tech, or spending time exploring new ideas. I'm always excited to learn, build, and take on new challenges.
             </p>
+
           </div>
 
           <div className="about-block about-education">

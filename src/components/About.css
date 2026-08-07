@@ -168,8 +168,11 @@
 }
 
 .edu-institute {
-  color: var(--color-muted);
-  font-size: 0.85rem;
+  color: var(--color-gold);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
 }
 
 .edu-meta {
